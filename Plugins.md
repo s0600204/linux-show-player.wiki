@@ -14,15 +14,15 @@ The *OSC Viewer* also conveniently shows the exact ip and port *LiSP* is current
 
 #### *QLab Mimic*
 
-This is possibly the most flashy and "gimmicky" plugin on this list ;D
+This is possibly the most flashy and "gimmicky" plugin on this list :grin:
 
-*Figure53*, the folks behind *QLab*, provide an iOS app *QLab Remote* for, well, remotely controlling *QLab*. There is also a free (but not open source) third-party iOS app *Audio Toolkit* that also provides basic remote control of *QLab*. Both of these apps communicate with *QLab* via `OSC`. And wouldn't you know it, *Figure53* have provided an online resource (https://qlab.app/docs/v4/scripting/osc-dictionary-v4/) that lists what `OSC` messages *QLab* responds to!
+*Figure53*, the folks behind *QLab*, provide an *iOS* app *QLab Remote* for, well, remotely controlling *QLab*. There is also a free (but not open source) third-party *iOS* app *Audio Toolbox* that also provides basic remote control of *QLab*. Both of these apps communicate with *QLab* via `OSC`. And wouldn't you know it, *Figure53* have provided an online resource (https://qlab.app/docs/v4/scripting/osc-dictionary-v4/) that lists what `OSC` messages *QLab* responds to!
 
 Admittedly this resource is provided so interested parties can create their own apps and programs that interact with *QLab*; but instead I've used it to create a plugin for *LiSP* that permits *LiSP* to pretend to be *QLab*. Thus, it is possible to use either of the two apps mentioned above (and any other similar apps) to remotely control *LiSP*.
 
 Or at least that's the idea...
 
-There are a few caveats with this plugin. Firstly: it does not support the full gamut of `OSC` messages that *QLab* does. This is down to limited development time than anything.
+There are a few caveats with this plugin. Firstly: it does not support the full gamut of `OSC` messages that *QLab* does. This is down to limited development time than anything. And somewhat opaque 
 
 Secondly: whilst *QLab Mimic* shares the same dependencies as LiSP itself, it requires some of those dependencies - namely `liblo` and `pyliblo` - to be a a lot more recent than *LiSP* does. And it is here that the plugin runs into problems.
 
