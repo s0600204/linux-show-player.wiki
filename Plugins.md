@@ -34,7 +34,7 @@ There are a few caveats with this plugin:
 
 1. It does not support the full gamut of `OSC` messages that *QLab* does. This is down to limited development time than anything. (Combined with documentation of varying quality, and an unhelpful support team.)
 
-2. Whilst *QLab Mimic* shares the same dependencies as *LiSP* itself, it requires some of those dependencies - namely `liblo` and `pyliblo` - to be a a lot more recent than *LiSP* does. And it is here that the plugin runs into problems.
+2. Whilst *QLab Mimic* only requires one additional dependency beyond those that are required for *LiSP* itself, it requires two of the dependencies it does share - namely `liblo` and `pyliblo` - to be a a lot more recent than *LiSP* does. And it is here that the plugin runs into problems.
 
    The minimum version of `liblo` required by this plugin is `0.31`, which is (currently) the most recently released version and thus few linux distributions have updated their repositories to carry it (https://repology.org/project/liblo).
 
@@ -88,7 +88,7 @@ Along with the added benefit of having the DCA reassignment cues in the same cue
 
 ### *Sennheiser Rx Monitor*
 
-This plugin adds the ability to monitor network-connected *Sennheiser*-branded radio microphone receivers from within **LiSP**.
+This plugin adds the ability to monitor network-connected *Sennheiser*-branded radio microphone receivers from within *LiSP*.
 
 Within the plugin-added dialog window, one can see each receiver's RF and Audio levels, the transmitter's battery status, etc.
 
