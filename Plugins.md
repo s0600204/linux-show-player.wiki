@@ -1,18 +1,26 @@
-You asked, so here is a run-down on five plugins I've developed, and occasionally use:
 
+* [[AES67 Monitor|Plugins#aes67-monitor]]
+* [[DCA Plotter|Plugins#dca-plotter]]
+* [[MIDI Fixture Controller|Plugins#midi-fixture-controller]]
+* [[Protocol Monitor|Plugins#protocol-monitor]]
+* [[QLab Mimic|Plugins#qlab-mimic]]
+* [[Sennheiser Rx Monitor|Plugins#sennheiser-rx-monitor]]
 
-#### *Midi Events Viewer* and *OSC Events Viewer*
+----
 
-The first two plugins are both utility plugins, and only differ in the protocol they monitor (In fact I'm in the process of combining them into one plugin).
+### *Protocol Monitor* 
 
-Each provides a non-modal window that floats above the main UI of *LiSP* - allowing normal program use whilst they're open - and every time a `MIDI` or `OSC` message is received, the message appears in the window. That's about it.
+(This used to be two seperate plugins (*Midi Events Viewer* and *OSC Events Viewer*), that have since been merged.)
 
-Whilst not likely to see use mid-performance, these are both useful during the setup or debugging of systems, allowing checking that (a) *LiSP* is receiving something, and (b) exactly what's being received.
+A utility plugin, this provides a non-modal window that floats above the main UI of *LiSP* - allowing normal program use whilst open - and every time a `MIDI` or `OSC` message is received, the plugin displays the message. That's about it.
 
-The *OSC Viewer* also conveniently shows the exact ip and port *LiSP* is currently listening for `OSC` messages on.
+Whilst not likely to see use mid-performance, it is useful during the setup or debugging of system intergration; checking that (a) *LiSP* is receiving something, and (b) exactly what's being received.
 
+The tab displaying `OSC` messages also conveniently shows the exact ip and port *LiSP* is currently listening for `OSC` messages on.
 
-#### *QLab Mimic*
+----
+
+### *QLab Mimic*
 
 This is possibly the most flashy and "gimmicky" plugin on this list :grin:
 
@@ -22,16 +30,21 @@ Admittedly this resource is provided so interested parties can create their own 
 
 Or at least that's the idea...
 
-There are a few caveats with this plugin. Firstly: it does not support the full gamut of `OSC` messages that *QLab* does. This is down to limited development time than anything. And somewhat opaque 
+There are a few caveats with this plugin:
 
-Secondly: whilst *QLab Mimic* shares the same dependencies as LiSP itself, it requires some of those dependencies - namely `liblo` and `pyliblo` - to be a a lot more recent than *LiSP* does. And it is here that the plugin runs into problems.
+1. It does not support the full gamut of `OSC` messages that *QLab* does. This is down to limited development time than anything. (Combined with documentation of varying quality, and an unhelpful support team.)
 
-The minimum version of `liblo` required by this plugin is `0.31`, which is (currently) the most recently released version and thus few linux distributions have updated their repositories to carry it (https://repology.org/project/liblo).
+2. Whilst *QLab Mimic* shares the same dependencies as *LiSP* itself, it requires some of those dependencies - namely `liblo` and `pyliblo` - to be a a lot more recent than *LiSP* does. And it is here that the plugin runs into problems.
 
-And as for `pyliblo`, well: (a) there hasn't been a release since April 2015, and (b) *QLab Mimic* needs a version that contains both of the currently outstanding PRs in the project's GitHub repository (https://github.com/dsacre/pyliblo) to be applied.
+   The minimum version of `liblo` required by this plugin is `0.31`, which is (currently) the most recently released version and thus few linux distributions have updated their repositories to carry it (https://repology.org/project/liblo).
 
+   And as for `pyliblo`, well: (a) there hasn't been a release since April 2015, and (b) *QLab Mimic* needs a version that contains both of the currently outstanding PRs in the project's GitHub repository (https://github.com/dsacre/pyliblo) to be applied.
 
-#### *Midi Fixture Controller*
+3. It requires a version of *LiSP* that's been modified (with [these](https://github.com/FrancescoCeruti/linux-show-player/compare/develop...s0600204:support__qlab_mimic) modifications, to be exact).
+
+----
+
+### *Midi Fixture Controller*
 
 To explain this one, I need to cover a little backstory.
 
@@ -53,8 +66,9 @@ The plugin provides an interface between the device library and the user of *LiS
 
 At no point does the user need to know the `MIDI` implementation of the device they're sending messages to.
 
+----
 
-#### *DCA/VCA Plotter*
+### *DCA/VCA Plotter*
 
 If you don't know what DCAs (some desks call them VCAs) are, then I suppose to oversimplify: they're like mute-groups, but with a fader instead of a button. Like mute-groups, an arbitrary number of any combination of desk channels may be assigned to them; and like mute-groups, audio doesn't actually get routed through them.
 
@@ -69,3 +83,17 @@ In fact *Digico* have recently released a video showing how the DCAs (they call 
 The sort of DCA-reassignment cue-stack that *Digico* demonstrates in the video only exists on desks specifically aimed at the theatrical market - desks not often found in many venues that typically have more dance-schools or live music events than musical theatre. There may also be a budget concern involved. This is where this plugin comes in.
 
 Along with the added benefit of having the DCA reassignment cues in the same cue-stack as sound effects and other cues, because this plugin depends on the *Midi Fixture Controller* plugin above, it also uses the same device library it uses. Which means that although it only works with the *Allen-Heath* *GLD80* right now, once appropriate device profiles have been created and added to that library, this plugin should work with any `MIDI`-capable sound desk with both DCA/VCAs and a comprehensive enough `MIDI` implementation.
+
+----
+
+### *Sennheiser Rx Monitor*
+
+This plugin adds the ability to monitor network-connected *Sennheiser*-branded radio microphone receivers from within **LiSP**.
+
+Within the plugin-added dialog window, one can see each receiver's RF and Audio levels, the transmitter's battery status, etc.
+
+----
+
+### *AES67 Monitor*
+
+Connects to a locally running instance of the *AES67 Daemon* (https://github.com/bondagit/aes67-linux-daemon), allowing in-program at-a-glance indication of status, in addition to rudimentary routing of the local AES67 audio connections.
