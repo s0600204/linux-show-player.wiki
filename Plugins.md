@@ -8,13 +8,13 @@
 
 ----
 
-### *Protocol Monitor* 
+### *Protocol Monitor* ([repository](https://github.com/s0600204/protocol_monitor))
 
-(This used to be two seperate plugins (*Midi Events Viewer* and *OSC Events Viewer*), that have since been merged.)
+(This used to be two separate plugins (*Midi Events Viewer* and *OSC Events Viewer*), that have since been merged.)
 
 A utility plugin, this provides a non-modal window that floats above the main UI of *LiSP* - allowing normal program use whilst open - and every time a `MIDI` or `OSC` message is received, the plugin displays the message. That's about it.
 
-Whilst not likely to see use mid-performance, it is useful during the setup or debugging of system intergration; checking that (a) *LiSP* is receiving something, and (b) exactly what's being received.
+Whilst not likely to see use mid-performance, it is useful during the setup or debugging of system integration; checking that (a) *LiSP* is receiving something, and (b) exactly what's being received.
 
 The tab displaying `OSC` messages also conveniently shows the exact ip and port *LiSP* is currently listening for `OSC` messages on.
 
@@ -40,7 +40,7 @@ There are a few caveats with this plugin:
 
    And as for `pyliblo`, well: (a) there hasn't been a release since April 2015, and (b) *QLab Mimic* needs a version that contains both of the currently outstanding PRs in the project's GitHub repository (https://github.com/dsacre/pyliblo) to be applied.
 
-3. It requires a version of *LiSP* that's been modified (with [these](https://github.com/FrancescoCeruti/linux-show-player/compare/develop...s0600204:support__qlab_mimic) modifications, to be exact).
+3. It requires a version of *LiSP* that's been modified to support the plugin.
 
 ----
 
@@ -86,14 +86,22 @@ Along with the added benefit of having the DCA reassignment cues in the same cue
 
 ----
 
-### *Sennheiser Rx Monitor*
+### *Sennheiser Rx Monitor* ([repository](https://github.com/s0600204/senn_rx_monitor))
 
 This plugin adds the ability to monitor network-connected *Sennheiser*-branded radio microphone receivers from within *LiSP*.
 
 Within the plugin-added dialog window, one can see each receiver's RF and Audio levels, the transmitter's battery status, etc.
 
+**Note**: Currently only compatible with receivers using *Sennheiser*'s "Media Control Protocol" (`MCP`).
+
 ----
 
 ### *AES67 Monitor*
 
-Connects to a locally running instance of the *AES67 Daemon* (https://github.com/bondagit/aes67-linux-daemon), allowing in-program at-a-glance indication of status, in addition to rudimentary routing of the local AES67 audio connections.
+*AES67* is an Audio-over-IP technical standard that can either be used standalone, or as a way to connect certain proprietary AoIP systems with support for *AES67* (e.g. Dante, Ravenna, LiveWire+) that would be otherwise unable to interoperate. More information can be found on [Wikipedia](https://en.wikipedia.org/wiki/AES67).
+
+For Linux Systems, AES67 support can be obtained by using the *Merging Technologies*' [kernel driver](https://bitbucket.org/MergingTechnologies/ravenna-alsa-lkm/src/master/) that adds *Ravenna* and *AES67* capabilities to *ALSA*. Unfortunately, whilst the kernel driver itself is Open Source (GPLv3.0), the "Butler" (the interface allowing configuration of audio streams entering and leaving the computer running the driver) is not.
+
+There is a way around that however: Andrea Bondavalli's [*AES67 Daemon*](https://github.com/bondagit/aes67-linux-daemon).
+
+Andrea's daemon has an API that this plugin communicates with, allowing in-program at-a-glance indication of status, in addition to rudimentary routing of the local AES67 audio connections.
