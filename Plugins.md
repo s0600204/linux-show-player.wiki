@@ -8,7 +8,9 @@
 
 ----
 
-### *Protocol Monitor* ([repository](https://github.com/s0600204/protocol_monitor))
+### *Protocol Monitor*
+
+* [repository](https://github.com/s0600204/protocol_monitor)
 
 (This used to be two separate plugins (*Midi Events Viewer* and *OSC Events Viewer*), that have since been merged.)
 
@@ -86,7 +88,9 @@ Along with the added benefit of having the DCA reassignment cues in the same cue
 
 ----
 
-### *Sennheiser Rx Monitor* ([repository](https://github.com/s0600204/senn_rx_monitor))
+### *Sennheiser Rx Monitor*
+
+* [repository](https://github.com/s0600204/senn_rx_monitor)
 
 This plugin adds the ability to monitor network-connected *Sennheiser*-branded radio microphone receivers from within *LiSP*.
 
