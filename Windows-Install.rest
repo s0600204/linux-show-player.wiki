@@ -1,0 +1,139 @@
+Installing LiSP on Windows (using MinGW)
+========================================
+
+Summary
+-------
+
+The following are steps that result in LiSP being installed under a Windows system.
+
+We're not using Microsoft's Visual Studio/Visual C++ Build Tools for the following reasons:
+
+1. They're not Open Source;
+2. They require Admin access to install;
+3. Not all of LiSP's dependencies support being built by MSVC.
+
+
+1: Install MSys2
+""""""""""""""""
+
+* https://www.mysys2.org
+* Follow installation instructions
+
+
+2: Run msys2 shell
+""""""""""""""""""
+
+It should have been added to your Start Menu.
+
+Alternatively find and run ``msys2.exe`` from wherever you installed it.
+
+
+3: Install packages
+"""""""""""""""""""
+
+Within the msys2 shell::
+
+  pacman -S git pactoys-git
+  pkgfile --update
+  pacboy -S cairo:x gcc:x gobject-introspection:x gstreamer:x gst-plugins-good:x liblo:x pkgconf:x python-pip:x python-pyqt5:x python-virtualenv:x rtmidi:x
+
+.. tip:: I recommend *not* installing ``gst-libav:x``, as this causes a stutter in mp3 decoding.
+
+Different environment
+'''''''''''''''''''''
+
+Alternatively, if you wish to use a different environment (e.g. ``mingw32`` if you're on a 32-bit machine), then replace the ``:x`` suffix of the above packages with:
+
+* ``:c`` (for ``clang64``; and specify ``clang:c`` instead of ``gcc:c``)
+* ``:i`` (for ``mingw32``)
+* ``:u`` (for ``ucrt64``)
+
+
+4: Switch shells
+""""""""""""""""
+
+Within the ``msys2`` shell::
+
+  /ming64.exe
+
+(Or the suitable executable for whichever shell you installed packages for in the above step.)
+
+
+5: Acquire ``poetry``
+"""""""""""""""""""""
+
+Within the ``mingw64`` shell::
+
+  curl -sSL https://raw.githubusercontent.com/s0600204/poetry/install-win-mingw/install-poetry.py | python - --version=1.2.0a2
+
+
+6: Add poetry to PATH
+"""""""""""""""""""""
+
+::
+
+  nano ~/.bashrc
+
+*or* ::
+
+  nano ~/.bash_profile
+
+(or use a text editor of your choice)
+
+Append the following to the file::
+
+  PATH=/c/Users/`whoami`/.local/bin:$PATH
+
+
+7: Checkout LiSP
+""""""""""""""""
+
+::
+
+  git clone https://github.com/s0600204/linux-show-player.git -b mingw ~/lisp
+
+.. note:: Using a custom branch, for now.
+
+
+8: From within clone, run ``poetry``
+""""""""""""""""""""""""""""""""""""
+
+::
+
+  cd ~/lisp
+  poetry install
+
+
+9: Build and Install LiSP locally
+"""""""""""""""""""""""""""""""""
+
+From within ``~/lisp``::
+
+  poetry build
+
+
+10: Create shortcut to LiSP (optional)
+""""""""""""""""""""""""""""""""""""""
+
+Create a new shortcut (right-click the desktop > "New" > "Shortcut")
+
+When asked to provide a location::
+
+  <Path to msys2_shell.cmd> -mingw64 -c linux-show-player
+
+e.g. If msys is installed under ``C:\msys\``::
+
+  C:\msys\msys2_shell.cmd -mingw64 -c linux-show-player
+
+Feel free to move the shortcut where you want - Start Menu, Taskbar, Desktop, etc.
+
+
+Known Issues
+------------
+
+1. Certain ``poetry`` commands might throw a warning about the virtual environment not being sane. This is due to `poetry` not validate the path to `python.exe`. There is a `PR for Poetry`_ resolving this, so once that is accepted, this will go away.
+
+2. The level-meters for audio cues do not work within ``LiSP``. In addition, once an audio cue come to an end, ``LiSP`` remains oblivious. These are both caused by the same issue: ``GStreamer`` uses something called ``GLib`` to pass messages along "message bus"es. On *nix systems, ``QT5`` supports this and starts a "``GLib`` Mainloop" to facilitate this. On Windows systems, ``QT5`` disables its own ``GLib`` support. Thus the "``GLib`` mainloop" isn't running, thus ``GStreamer`` messages aren't passed, thus ``LiSP`` doesn't get them, thus it has no idea if an audio file is still playing.
+
+
+.. _PR for Poetry: https://github.com/python-poetry/poetry/pull/4482
