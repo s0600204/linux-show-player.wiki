@@ -106,16 +106,8 @@ Append the following to the file::
   poetry install
 
 
-9: Build and Install LiSP locally
-"""""""""""""""""""""""""""""""""
-
-From within ``~/lisp``::
-
-  poetry build
-
-
-10: Create shortcut to LiSP (optional)
-""""""""""""""""""""""""""""""""""""""
+9: Create shortcut to LiSP
+""""""""""""""""""""""""""
 
 Create a new shortcut (right-click the desktop > "New" > "Shortcut")
 
