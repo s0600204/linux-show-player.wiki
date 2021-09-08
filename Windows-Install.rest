@@ -35,7 +35,7 @@ Within the msys2 shell::
 
   pacman -S git pactoys-git
   pkgfile --update
-  pacboy -S cairo:x gcc:x gobject-introspection:x gstreamer:x gst-plugins-good:x liblo:x pkgconf:x python-pip:x python-pyqt5:x python-virtualenv:x rtmidi:x
+  pacboy -S cairo:x gcc:x gobject-introspection:x gstreamer:x gst-plugins-good:x liblo:x pkgconf:x python-pip:x python-pyqt5:x qt5-svg:x rtmidi:x
 
 .. tip:: I recommend *not* installing ``gst-libav:x``, as this causes a stutter in mp3 decoding.
 
@@ -64,7 +64,9 @@ Within the ``msys2`` shell::
 
 Within the ``mingw64`` shell::
 
-  curl -sSL https://raw.githubusercontent.com/s0600204/poetry/install-win-mingw/install-poetry.py | python - --version=1.2.0a2
+  curl -sSL https://raw.githubusercontent.com/s0600204/poetry/install-win-mingw/install-poetry.py | python -
+
+.. warning:: Do not use versions ``1.2.0a1`` or ``1.2.0a2`` at this time.
 
 
 6: Add poetry to PATH
@@ -133,7 +135,9 @@ Known Issues
 
 1. Certain ``poetry`` commands might throw a warning about the virtual environment not being sane. This is due to `poetry` not validate the path to `python.exe`. There is a `PR for Poetry`_ resolving this, so once that is accepted, this will go away.
 
-2. The level-meters for audio cues do not work within ``LiSP``. In addition, once an audio cue come to an end, ``LiSP`` remains oblivious. These are both caused by the same issue: ``GStreamer`` uses something called ``GLib`` to pass messages along "message bus"es. On *nix systems, ``QT5`` supports this and starts a "``GLib`` Mainloop" to facilitate this. On Windows systems, ``QT5`` disables its own ``GLib`` support. Thus the "``GLib`` mainloop" isn't running, thus ``GStreamer`` messages aren't passed, thus ``LiSP`` doesn't get them, thus it has no idea if an audio file is still playing.
+2. Upcoming ``poetry`` version ``1.2.0`` has problems: it breaks its own installation; and doesn't honour virtual environments correctly (overwriting global installs of packages, then not making the updated package available within a project's ``venv`). Hopefully this will be remedied in the future, however at the time of writing this author strongly recommended users avoid it.
+
+3. The level-meters for audio cues do not work within ``LiSP``. In addition, once an audio cue come to an end, ``LiSP`` remains oblivious. These are both caused by the same issue: ``GStreamer`` uses something called ``GLib`` to pass messages along "message bus"es. On *nix systems, ``QT5`` supports this and starts a "``GLib`` Mainloop" to facilitate this. On Windows systems, ``QT5`` disables its own ``GLib`` support. Thus the "``GLib`` mainloop" isn't running, thus ``GStreamer`` messages aren't passed, thus ``LiSP`` doesn't get them, thus it has no idea if an audio file is still playing.
 
 
 .. _PR for Poetry: https://github.com/python-poetry/poetry/pull/4482
