@@ -4,7 +4,7 @@ Installing LiSP on Windows (using MinGW)
 Summary
 -------
 
-The following are steps that result in LiSP being installed under a Windows system.
+This wiki article contains steps that result in LiSP being installed under a Windows system.
 
 We're not using Microsoft's Visual Studio/Visual C++ Build Tools for the following reasons:
 
@@ -20,10 +20,10 @@ We're not using Microsoft's Visual Studio/Visual C++ Build Tools for the followi
 * Follow installation instructions
 
 
-2: Run msys2 shell
-""""""""""""""""""
+2: Run msys2 terminal emulator
+""""""""""""""""""""""""""""""
 
-It should have been added to your Start Menu.
+It should have been added to your Start Menu in the previous step.
 
 Alternatively find and run ``msys2.exe`` from wherever you installed it.
 
@@ -31,13 +31,16 @@ Alternatively find and run ``msys2.exe`` from wherever you installed it.
 3: Install packages
 """""""""""""""""""
 
-Within the msys2 shell::
+Within the msys2 terminal::
 
   pacman -S git pactoys-git
   pkgfile --update
   pacboy -S cairo:x gcc:x gobject-introspection:x gstreamer:x gst-plugins-good:x liblo:x pkgconf:x python-pip:x python-pyqt5:x qt5-svg:x rtmidi:x
 
+.. tip:: If you wish to use waveform seek-bars in List Layout, then you will also need ``gst-plugins-bad:x``. If not, you will need to disable these on your first run of LiSP to prevent warnings when playing Media Cues.
+
 .. tip:: I recommend *not* installing ``gst-libav:x``, as this causes a stutter in mp3 decoding.
+
 
 Different environment
 '''''''''''''''''''''
@@ -49,28 +52,28 @@ Alternatively, if you wish to use a different environment (e.g. ``mingw32`` if y
 * ``:u`` (for ``ucrt64``)
 
 
-4: Switch shells
-""""""""""""""""
+4: Switch environments
+""""""""""""""""""""""
 
-Within the ``msys2`` shell::
+Within the ``msys2`` terminal window::
 
   /ming64.exe
 
-(Or the suitable executable for whichever shell you installed packages for in the above step.)
+(Or the suitable executable for whichever environment you installed packages for in the above step.)
 
 
 5: Acquire ``poetry``
 """""""""""""""""""""
 
-Within the ``mingw64`` shell::
+Within the ``mingw64`` terminal window::
 
   curl -sSL https://raw.githubusercontent.com/s0600204/poetry/install-win-mingw/install-poetry.py | python -
 
 .. warning:: Do not use versions ``1.2.0a1`` or ``1.2.0a2`` at this time.
 
 
-6: Add poetry to PATH
-"""""""""""""""""""""
+6: Add ``poetry`` to PATH
+"""""""""""""""""""""""""
 
 ::
 
@@ -82,7 +85,7 @@ Within the ``mingw64`` shell::
 
 (or use a text editor of your choice)
 
-Append the following to the file::
+Append the following to the file, verbatim::
 
   PATH=/c/Users/`whoami`/.local/bin:$PATH
 
@@ -105,6 +108,22 @@ Append the following to the file::
   cd ~/lisp
   poetry install
 
+When this fails, run the following::
+
+  poetry env list --full-path
+
+and navigate to the folder the above provides, open the file `pyvenv.cfg` found within, and make sure that the following line::
+
+  include-system-site-packages = false
+
+Instead reads::
+
+  include-system-site-packages = true
+
+Then run::
+
+  poetry install
+
 
 9: Create shortcut to LiSP
 """"""""""""""""""""""""""
@@ -125,11 +144,8 @@ Feel free to move the shortcut where you want - Start Menu, Taskbar, Desktop, et
 Known Issues
 ------------
 
-1. Certain ``poetry`` commands might throw a warning about the virtual environment not being sane. This is due to `poetry` not validate the path to `python.exe`. There is a `PR for Poetry`_ resolving this, so once that is accepted, this will go away.
+1. Upcoming ``poetry`` version ``1.2.0`` has problems: it breaks its own installation; and doesn't honour virtual environments correctly (installing project dependencies globally, then not making the package available within a project's ``venv``). Hopefully this will be remedied in the future, however at the time of writing this author strongly recommends users avoid it.
 
-2. Upcoming ``poetry`` version ``1.2.0`` has problems: it breaks its own installation; and doesn't honour virtual environments correctly (overwriting global installs of packages, then not making the updated package available within a project's ``venv`). Hopefully this will be remedied in the future, however at the time of writing this author strongly recommended users avoid it.
+2. The level-meters for audio cues do not work within ``LiSP``. In addition, once an audio cue come to an end, ``LiSP`` remains oblivious. These are both caused by the same issue: ``GStreamer`` uses something called ``GLib`` to pass messages along "message bus"es. On *nix systems, ``QT5`` supports this and starts a "``GLib`` Mainloop" to facilitate this. On Windows systems, ``QT5`` disables its own ``GLib`` support. Thus the "``GLib`` mainloop" isn't running, thus ``GStreamer`` messages aren't passed, thus ``LiSP`` doesn't get them, thus it has no idea if an audio file is still playing.
 
-3. The level-meters for audio cues do not work within ``LiSP``. In addition, once an audio cue come to an end, ``LiSP`` remains oblivious. These are both caused by the same issue: ``GStreamer`` uses something called ``GLib`` to pass messages along "message bus"es. On *nix systems, ``QT5`` supports this and starts a "``GLib`` Mainloop" to facilitate this. On Windows systems, ``QT5`` disables its own ``GLib`` support. Thus the "``GLib`` mainloop" isn't running, thus ``GStreamer`` messages aren't passed, thus ``LiSP`` doesn't get them, thus it has no idea if an audio file is still playing.
-
-
-.. _PR for Poetry: https://github.com/python-poetry/poetry/pull/4482
+3. The action-after-failure in step 8 above (setting ``include-system-site-packages`` to ``true``) is settable via ``poetry`` in version ``1.2.0a`` and above. However that version is not currently capable of running correctly on Windows/MinGW.
