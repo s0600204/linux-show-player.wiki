@@ -1,0 +1,157 @@
+
+OSC on ``python``
+-----------------
+
+What follows is a comparison of different ``python`` modules that each implement ``OSC`` to some degree.
+
+(The purpose of this is/was to help consider moving away from ``pyliblo`` - it has not been updated in a long time and the author hasn't been active for several years - but this may also prove useful to other interested parties.)
+
+Feel free to suggest other modules not mentioned below.
+
+So, in no particular order, the modules at a glance:
+
+===========  ============  ===========  =======  ==========  ===  =======  =============
+Module       Licence       Latest Release        Last Known  Transport     SLiP Encoding
+                                                 Activity    
+-----------  ------------  --------------------  ----------  ------------  -------------
+.                          Version      Date                 UDP  TCP
+===========  ============  ===========  =======  ==========  ===  =======  =============
+pyliblo_     LGPL 2.1      0.10.0       2015-04  2016-06     Yes  with PR  with PR
+pyliblo3_    LGPL 2.1      0.12.0       2021-05  2021-05     Yes  One-way  No
+aiolo_       BSD 3-Clause  4.1.1        2020-07  2020-07     Yes  Maybe    Single-ENDed
+python-osc_  Unlicenced    1.8.0        2021-10  2021-10     Yes  Ticket   No
+pyOSC_       LGPL 2.1      0.3.5b-5294  2008-08  2011-06     Yes  Yes      No
+osc4py3_     CeCILL 2.1    1.0.8        2018-08  2021-12     Yes  WIP      Single/Double
+===========  ============  ===========  =======  ==========  ===  =======  =============
+
+``pyliblo``
+"""""""""""
+
+Links:
+
+* https://pypi.org/project/pyliblo/
+* http://das.nasophon.de/pyliblo/ (project website)
+* https://github.com/dsacre/pyliblo (source)
+* http://dsacre.github.io/pyliblo/doc/ (documentation)
+
+Good:
+
+* ``python`` binding for the excellent ``liblo`` library (and of the three bindings on this list is arguably the best).
+
+Ugly:
+
+* No response to issues/PRs from Author in recent years (in fact, Author not active on GitHub in any meaningful fashion since August 2018).
+
+
+``pyliblo3``
+""""""""""""
+
+Links:
+
+* https://pypi.org/project/pyliblo3/
+* https://github.com/gesellkammer/pyliblo3
+
+Good:
+
+* ``python`` binding for the excellent ``liblo`` library, like the project it was forked from.
+
+Bad:
+
+* Forked from ``pyliblo``_ (version 0.9.1), but the change-history of its origin was not retained, and subsequent updates pulled from upstream do not attribute the original Author (either in the commit metadata or in the commit message).
+
+
+``aiolo``
+"""""""""
+
+Links:
+
+* https://pypi.org/project/aiolo/
+* https://github.com/elijahr/aiolo
+
+Good:
+
+* ``python`` binding for the excellent ``liblo`` library.
+
+Indifferent:
+
+* Makes use of ``python``'s ``asyncio`` module.
+
+Bad:
+
+* Documentation non-existent (even code-comments are scarce).
+
+Ugly:
+
+* Received messages are stripped of context (source address, OSC path): only a message's value(s) are dispatched to listeners. This makes it impossible to tell where a message came from (and thus, where to send a response).
+
+
+``python-osc``
+""""""""""""""
+
+Links:
+
+* https://pypi.org/project/python-osc/
+* https://github.com/attwad/python-osc (source)
+
+Good:
+
+* At first glance, this appears to have a fairly clean API.
+* Project seems to be actually active.
+
+Limiting:
+
+* Limits itself to the OSC v1.0 feature set.
+
+Bad:
+
+* A years-old issue exists concerning TCP support; this has a link to an (out-of-date) fork with WIP code.
+
+
+``pyOSC``
+"""""""""
+
+Links:
+
+* https://pypi.org/project/pyOSC/
+* https://trac.v2.nl/wiki/pyOSC  (project website, dead)
+* https://gitorious.org/pyosc    (source, dead)
+* https://github.com/ptone/pyosc (mirror)
+
+Bad:
+
+* Last known commit was 11 years ago.
+* Readme refers to a ``0.3.6`` release that isn't tagged on GitHub, nor available on PyPI.
+
+Ugly:
+
+* Project website is offline (viewable on archive.org).
+* Primary source was on Gitorious, which is now defunct.
+* No reponse on issues or PRs (on GitHub) from project creators.
+* No fewer than two PRs (on GitHub) claiming to make it compatible with some version of ``python 3``
+
+
+``osc4py3``
+"""""""""""
+
+Links:
+
+* https://pypi.org/project/osc4py3/
+* https://perso.limsi.fr/pointal/dev:osc4py3 (project website)
+* https://sourcesup.renater.fr/scm/viewvc.php/osc4py3/ (source)
+* https://github.com/Xinne/osc4py3 (mirror)
+* https://osc4py3.readthedocs.org/ (documentation)
+
+Good:
+
+* Different threading models available.
+* Author active within the past few months.
+* Well documented.
+
+Bad:
+
+* Mirror is not in sync with source.
+* Activity low in recent years.
+
+Ugly:
+
+* Work on TCP support ceased six years ago (and what *is* present is unusable).
