@@ -55,9 +55,9 @@ Good:
 
 * ``python`` binding for the excellent ``liblo`` library, like the project it was forked from.
 
-Bad:
+Ugly:
 
-* Forked from ``pyliblo``_ (version 0.9.1), but the change-history of its origin was not retained, and subsequent updates pulled from upstream do not attribute the original Author (either in the commit metadata or in the commit message).
+* Forked from ``pyliblo`` (version 0.9.1), but the change-history of its origin was not retained, and subsequent updates pulled from upstream do not attribute the original author(s) (either in the commit metadata or in the commit message).
 
 
 ``aiolo``
@@ -120,13 +120,13 @@ Links:
 Bad:
 
 * Last known commit was 11 years ago.
-* Readme refers to a ``0.3.6`` release that isn't tagged on GitHub, nor available on PyPI.
+* Readme refers to a ``0.3.6`` release that isn't tagged on GitHub, nor available on PyPI. (The most recent release available is ``0.3.5b-5294``)
 
 Ugly:
 
 * Project website is offline (viewable on archive.org).
 * Primary source was on Gitorious, which is now defunct.
-* No reponse on issues or PRs (on GitHub) from project creators.
+* No response on issues or PRs (on GitHub) from project creators.
 * No fewer than two PRs (on GitHub) claiming to make it compatible with some version of ``python 3``
 
 
