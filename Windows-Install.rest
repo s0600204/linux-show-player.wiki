@@ -1,16 +1,20 @@
 Installing LiSP on Windows (using MinGW)
 ========================================
 
+NOT CURRENTLY WORKING!
+
 Summary
 -------
 
-This wiki article contains steps that result in LiSP being installed under a Windows system.
+This wiki article contains work in progress steps that should (eventually) result in LiSP being installed under a Windows system.
 
 We're not using Microsoft's Visual Studio/Visual C++ Build Tools for the following reasons:
 
 1. They're not Open Source;
 2. They require Admin access to install;
 3. Not all of LiSP's dependencies support being built by MSVC.
+
+Do note that the one time I got this to work, it seems it wasn't done *cleanly* - it turns out ``poetry`` had been installing things globally erroneously.
 
 
 1: Install MSys2
