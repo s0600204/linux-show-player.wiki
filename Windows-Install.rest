@@ -1,12 +1,10 @@
-Installing LiSP on Windows (using MinGW)
+Installing LiSP on Windows (using MSys2)
 ========================================
-
-NOT CURRENTLY WORKING!
 
 Summary
 -------
 
-This wiki article contains work in progress steps that should (eventually) result in LiSP being installed under a Windows system.
+This wiki article contains steps that result in *Linux Show Player* (*LiSP*) being installed under a Microsoft Windows system.
 
 We're not using Microsoft's Visual Studio/Visual C++ Build Tools for the following reasons:
 
@@ -14,32 +12,28 @@ We're not using Microsoft's Visual Studio/Visual C++ Build Tools for the followi
 2. They require Admin access to install;
 3. Not all of LiSP's dependencies support being built by MSVC.
 
-Do note that the one time I got this to work, it seems it wasn't done *cleanly* - it turns out ``poetry`` had been installing things globally erroneously.
+
+Installation steps
+------------------
+
+1: Install and run MSys2
+""""""""""""""""""""""""
+
+To install MSys2, navigate a web-browser of your choice to https://www.mysys2.org and follow the installation instructions.
+
+Once completed, start the MSys2 terminal window: it should have been added to your Start Menu as part of the installation process. Alternatively find and run ``msys2.exe`` from wherever it was installed.
 
 
-1: Install MSys2
-""""""""""""""""
+2: Install dependencies
+"""""""""""""""""""""""
 
-* https://www.mysys2.org
-* Follow installation instructions
-
-
-2: Run msys2 terminal emulator
-""""""""""""""""""""""""""""""
-
-It should have been added to your Start Menu in the previous step.
-
-Alternatively find and run ``msys2.exe`` from wherever you installed it.
-
-
-3: Install packages
-"""""""""""""""""""
-
-Within the msys2 terminal::
+Not all dependencies can be obtained via ``pip``. So, within the msys2 terminal, run the following commands::
 
   pacman -S git pactoys-git
   pkgfile --update
-  pacboy -S cairo:x gcc:x gobject-introspection:x gstreamer:x gst-plugins-good:x liblo:x pkgconf:x python-pip:x python-pyqt5:x qt5-svg:x rtmidi:x
+  pacboy -S cairo:x gcc:x gobject-introspection:x gstreamer:x gst-plugins-good:x liblo:x pkgconf:x python-gobject:x python-pip:x python-pyqt5:x qt5-svg:x rtmidi:x
+
+.. note:: Neither ``python-gobject`` nor ``sip`` (a dependency of ``python-pyqt5``) install correctly via ``pip`` when running in an ``msys2`` environment. Thus we're using the packages available from the ``msys2`` repositories instead.
 
 .. tip:: If you wish to use waveform seek-bars in List Layout, then you will also need ``gst-plugins-bad:x``. If not, you will need to disable these on your first run of LiSP to prevent warnings when playing Media Cues.
 
@@ -49,14 +43,14 @@ Within the msys2 terminal::
 Different environment
 '''''''''''''''''''''
 
-Alternatively, if you wish to use a different environment (e.g. ``mingw32`` if you're on a 32-bit machine), then replace the ``:x`` suffix of the above packages with:
+The above assumes that you wish to use the standard 64-bit environment. If you wish to use a different environment (e.g. ``mingw32`` if you're on a 32-bit machine), then replace the ``:x`` suffix of the above packages with:
 
 * ``:c`` (for ``clang64``; and specify ``clang:c`` instead of ``gcc:c``)
 * ``:i`` (for ``mingw32``)
 * ``:u`` (for ``ucrt64``)
 
 
-4: Switch environments
+3: Switch environments
 """"""""""""""""""""""
 
 Within the ``msys2`` terminal window::
@@ -66,70 +60,20 @@ Within the ``msys2`` terminal window::
 (Or the suitable executable for whichever environment you installed packages for in the above step.)
 
 
-5: Acquire ``poetry``
-"""""""""""""""""""""
-
-Within the ``mingw64`` terminal window::
-
-  curl -sSL https://raw.githubusercontent.com/s0600204/poetry/install-win-mingw/install-poetry.py | python -
-
-.. warning:: Do not use versions ``1.2.0a1`` or ``1.2.0a2`` at this time.
-
-
-6: Add ``poetry`` to PATH
-"""""""""""""""""""""""""
+4: Checkout and install LiSP
+""""""""""""""""""""""""""""
 
 ::
 
-  nano ~/.bashrc
-
-*or* ::
-
-  nano ~/.bash_profile
-
-(or use a text editor of your choice)
-
-Append the following to the file, verbatim::
-
-  PATH=/c/Users/`whoami`/.local/bin:$PATH
-
-
-7: Checkout LiSP
-""""""""""""""""
-
-::
-
-  git clone https://github.com/s0600204/linux-show-player.git -b mingw ~/lisp
+  git clone https://github.com/s0600204/linux-show-player.git -b msys2-show ~/lisp
+  pip install ~/lisp
 
 .. note:: Using a custom branch, for now.
 
-
-8: From within clone, run ``poetry``
-""""""""""""""""""""""""""""""""""""
-
-::
-
-  cd ~/lisp
-  poetry install
-
-When this fails, run the following::
-
-  poetry env list --full-path
-
-and navigate to the folder the above provides, open the file `pyvenv.cfg` found within, and make sure that the following line::
-
-  include-system-site-packages = false
-
-Instead reads::
-
-  include-system-site-packages = true
-
-Then run::
-
-  poetry install
+.. note:: The installation may take a while. Be patient.
 
 
-9: Create shortcut to LiSP
+5: Create shortcut to LiSP
 """"""""""""""""""""""""""
 
 Create a new shortcut (right-click the desktop > "New" > "Shortcut")
@@ -148,8 +92,4 @@ Feel free to move the shortcut where you want - Start Menu, Taskbar, Desktop, et
 Known Issues
 ------------
 
-1. Upcoming ``poetry`` version ``1.2.0`` has problems: it breaks its own installation; and doesn't honour virtual environments correctly (installing project dependencies globally, then not making the package available within a project's ``venv``). Hopefully this will be remedied in the future, however at the time of writing this author strongly recommends users avoid it.
-
-2. The level-meters for audio cues do not work within ``LiSP``. In addition, once an audio cue come to an end, ``LiSP`` remains oblivious. These are both caused by the same issue: ``GStreamer`` uses something called ``GLib`` to pass messages along "message bus"es. On *nix systems, ``QT5`` supports this and starts a "``GLib`` Mainloop" to facilitate this. On Windows systems, ``QT5`` disables its own ``GLib`` support. Thus the "``GLib`` mainloop" isn't running, thus ``GStreamer`` messages aren't passed, thus ``LiSP`` doesn't get them, thus it has no idea if an audio file is still playing.
-
-3. The action-after-failure in step 8 above (setting ``include-system-site-packages`` to ``true``) is settable via ``poetry`` in version ``1.2.0a`` and above. However that version is not currently capable of running correctly on Windows/MinGW.
+1. The level-meters for audio cues do not work within ``LiSP``. In addition, once an audio cue come to an end, ``LiSP`` remains oblivious. These are both caused by the same issue: ``GStreamer`` uses something called ``GLib`` to pass messages along "message bus"es. On *nix systems, ``QT5`` supports this and starts a "``GLib`` Mainloop" to facilitate this. On Windows systems, ``QT5`` disables its own ``GLib`` support. Thus the "``GLib`` mainloop" isn't running, thus ``GStreamer`` messages aren't passed, thus ``LiSP`` doesn't get them, thus it has no idea if an audio file is still playing.
