@@ -6,7 +6,7 @@ If you're a Microsoft Windows user and would like to run *LiSP* on Windows, then
 
 ----
 
-If you're wondering what version of *LiSP* I personally use on shows and events## : `0.6`... [with some modifications](https://github.com/s0600204/linux-show-player/compare/dev_master...show)... augmented with [[a few plugins|plugins]].
+If you're wondering what version of *LiSP* I personally use on shows and events: `0.6`... [with some modifications](https://github.com/s0600204/linux-show-player/compare/dev_master...show)... augmented with [[a few plugins|plugins]].
 
 You can use/try out the same modifications yourself by cloning this fork and using the `show` branch; but note that this branch is occasionally rebased - if you intend to derive from/build on top of it: **consider yourself to have been warned**.
 
