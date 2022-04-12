@@ -1,6 +1,6 @@
 
 * [[AES67 Monitor|Plugins#aes67-monitor]]
-* [[DCA Plotter|Plugins#dca-plotter]]
+* [[DCA/VCA Plotter|Plugins#dcavca-plotter]]
 * [[MIDI Fixture Controller|Plugins#midi-fixture-controller]]
 * [[Protocol Monitor|Plugins#protocol-monitor]]
 * [[QLab Mimic|Plugins#qlab-mimic]]
