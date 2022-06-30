@@ -10,7 +10,7 @@
 
 ### *Protocol Monitor*
 
-* [repository](https://github.com/s0600204/protocol_monitor)
+* [repository](https://github.com/s0600204-LiSP-Plugins/protocol_monitor)
 
 (This used to be two separate plugins (*Midi Events Viewer* and *OSC Events Viewer*), that have since been merged.)
 
@@ -23,6 +23,8 @@ The tab displaying `OSC` messages also conveniently shows the exact ip and port 
 ----
 
 ### *QLab Mimic*
+
+* [repository](https://github.com/s0600204-LiSP-Plugins/qlab-mimic)
 
 This is possibly the most flashy and "gimmicky" plugin on this list :grin:
 
@@ -48,6 +50,8 @@ There are a few caveats with this plugin:
 
 ### *Midi Fixture Controller*
 
+* [repository](https://github.com/s0600204-LiSP-Plugins/midi-fixture-control)
+
 To explain this one, I need to cover a little backstory.
 
 My final year dissertation at university bore the title *Controlling the Controllers*, with the subtitle of *Remote control of sound desks using Show Control Methodology* (or something like that - it was a while ago, and I don't have a copy to hand). It was, as the subtitle implies, an essay on how some sound desks are controllable via Show Control: a description of what information would be needed to be communicated to achieve such a thing, followed by an exploration on how it might be - and in fact is - done with the protocols available at the time (`MIDI`, `OSC`, `DMX`).
@@ -72,6 +76,8 @@ At no point does the user need to know the `MIDI` implementation of the device t
 
 ### *DCA/VCA Plotter*
 
+* [repository](https://github.com/s0600204-LiSP-Plugins/dca-plotter)
+
 If you don't know what DCAs (some desks call them VCAs) are, then I suppose to oversimplify: they're like mute-groups, but with a fader instead of a button. Like mute-groups, an arbitrary number of any combination of desk channels may be assigned to them; and like mute-groups, audio doesn't actually get routed through them.
 
 In a live music environment, DCAs can be used to group channels together - without altering the signal path of those channels - to allow for ease of control of overall volume of said group.
@@ -90,7 +96,7 @@ Along with the added benefit of having the DCA reassignment cues in the same cue
 
 ### *Sennheiser Rx Monitor*
 
-* [repository](https://github.com/s0600204/senn_rx_monitor)
+* [repository](https://github.com/s0600204-LiSP-Plugins/senn_rx_monitor)
 
 This plugin adds the ability to monitor network-connected *Sennheiser*-branded radio microphone receivers from within *LiSP*.
 
@@ -101,6 +107,8 @@ Within the plugin-added dialog window, one can see each receiver's RF and Audio 
 ----
 
 ### *AES67 Monitor*
+
+* [repository](https://github.com/s0600204-LiSP-Plugins/aes67-monitor)
 
 *AES67* is an Audio-over-IP technical standard that can either be used standalone, or as a way to connect certain proprietary AoIP systems with support for *AES67* (e.g. Dante, Ravenna, LiveWire+) that would be otherwise unable to interoperate. More information can be found on [Wikipedia](https://en.wikipedia.org/wiki/AES67).
 
