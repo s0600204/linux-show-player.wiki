@@ -7,3 +7,4 @@ I realise that asking this is probably futile (this is the Internet, after all),
 * [Wizard of Oz](https://imgur.com/a/kmiZ1BE), March 2020
 * [Time to Move On](https://imgur.com/a/gJfnJ6m), July 2021
 * [Romeo & Juliet](https://imgur.com/a/6gb8zwj), March 2022
+* [Sleeping Beauty](https://imgur.com/a/C5dj0jp), November 2022
