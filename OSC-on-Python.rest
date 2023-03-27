@@ -57,7 +57,7 @@ Good:
 
 Ugly:
 
-* Forked from ``pyliblo`` (version 0.9.1), but the change-history of its origin was not retained, and subsequent updates pulled from upstream do not attribute the original author(s) (either in the commit metadata or in the commit message).
+* Forked from ``pyliblo`` (first commit of repository is version 0.9.1, the next commit jumps to 0.10.0), but the change-history of its origin was not retained, nor does it attribute any of the original author(s) (in the commit metadata or in commit messages).
 
 
 ``aiolo``
