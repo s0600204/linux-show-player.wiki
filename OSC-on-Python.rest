@@ -17,9 +17,9 @@ Module       Licence       Latest Release        Last Known  Transport     SLiP 
 .                          Version      Date                 UDP  TCP
 ===========  ============  ===========  =======  ==========  ===  =======  =============
 pyliblo_     LGPL 2.1      0.10.0       2015-04  2016-06     Yes  with PR  with PR
-pyliblo3_    LGPL 2.1      0.12.0       2021-05  2021-05     Yes  One-way  No
+pyliblo3_    LGPL 2.1      0.13.0       2022-02  2022-05     Yes  One-way  No
 aiolo_       BSD 3-Clause  4.1.1        2020-07  2020-07     Yes  Maybe    Single-ENDed
-python-osc_  Unlicenced    1.8.0        2021-10  2021-10     Yes  Ticket   No
+python-osc_  Unlicenced    1.8.1        2023-01  2023-01     Yes  Ticket   No
 pyOSC_       LGPL 2.1      0.3.5b-5294  2008-08  2011-06     Yes  Yes      No
 osc4py3_     CeCILL 2.1    1.0.8        2018-08  2021-12     Yes  WIP      Single/Double
 ===========  ============  ===========  =======  ==========  ===  =======  =============
