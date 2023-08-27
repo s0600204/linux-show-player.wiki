@@ -19,7 +19,7 @@ Module       Licence       Latest Release        Last Known  Transport     SLiP 
 pyliblo_     LGPL 2.1      0.10.0       2015-04  2016-06     Yes  with PR  with PR
 pyliblo3_    LGPL 2.1      0.13.0       2022-02  2022-05     Yes  One-way  No
 aiolo_       BSD 3-Clause  4.1.1        2020-07  2020-07     Yes  Maybe    Single-ENDed
-python-osc_  Unlicenced    1.8.1        2023-01  2023-01     Yes  Ticket   No
+python-osc_  Unlicenced    1.8.3        2023-08  2023-08     Yes  Ticket   No
 pyOSC_       LGPL 2.1      0.3.5b-5294  2008-08  2011-06     Yes  Yes      No
 osc4py3_     CeCILL 2.1    1.0.8        2018-08  2021-12     Yes  WIP      Single/Double
 ===========  ============  ===========  =======  ==========  ===  =======  =============
@@ -36,11 +36,11 @@ Links:
 
 Good:
 
-* ``python`` binding for the excellent ``liblo`` library (and of the three bindings on this list is arguably the best).
+* ``python`` binding for the excellent ``liblo`` library.
 
 Ugly:
 
-* No response to issues/PRs from Author in recent years (in fact, Author not active on GitHub in any meaningful fashion since August 2018).
+* No response to issues/PRs from Author in recent years (in fact, Author not active publicly on GitHub in any meaningful fashion since August 2018).
 
 
 ``pyliblo3``
@@ -49,7 +49,7 @@ Ugly:
 Links:
 
 * https://pypi.org/project/pyliblo3/
-* https://github.com/gesellkammer/pyliblo3
+* https://github.com/gesellkammer/pyliblo3 (source)
 
 Good:
 
@@ -58,6 +58,7 @@ Good:
 Ugly:
 
 * Forked from ``pyliblo`` (first commit of repository is version 0.9.1, the next commit jumps to 0.10.0), but the change-history of its origin was not retained, nor does it attribute any of the original author(s) (in the commit metadata or in commit messages).
+* Most recent release (``0.13.0``) is not tagged in the source.
 
 
 ``aiolo``
@@ -66,13 +67,13 @@ Ugly:
 Links:
 
 * https://pypi.org/project/aiolo/
-* https://github.com/elijahr/aiolo
+* https://github.com/elijahr/aiolo (source)
 
 Good:
 
 * ``python`` binding for the excellent ``liblo`` library.
 
-Indifferent:
+Worth noting:
 
 * Makes use of ``python``'s ``asyncio`` module.
 
@@ -92,6 +93,7 @@ Links:
 
 * https://pypi.org/project/python-osc/
 * https://github.com/attwad/python-osc (source)
+* https://python-osc.readthedocs.io/ (documentation)
 
 Good:
 
@@ -105,6 +107,7 @@ Limiting:
 Bad:
 
 * A years-old issue exists concerning TCP support; this has a link to an (out-of-date) fork with WIP code.
+* Author seems to be not hugely responsive to issues raised on GitHub.
 
 
 ``pyOSC``
@@ -126,7 +129,7 @@ Ugly:
 
 * Project website is offline (viewable on archive.org).
 * Primary source was on Gitorious, which is now defunct.
-* No response on issues or PRs (on GitHub) from project creators.
+* No response to issues or PRs (on GitHub) from project creators.
 * No fewer than two PRs (on GitHub) claiming to make it compatible with some version of ``python 3``
 
 
@@ -144,14 +147,13 @@ Links:
 Good:
 
 * Different threading models available.
-* Author active within the past few months.
 * Well documented.
 
 Bad:
 
 * Mirror is not in sync with source.
-* Activity low in recent years.
+* Activity very low in recent years.
 
 Ugly:
 
-* Work on TCP support ceased six years ago (and what *is* present is unusable).
+* Work on TCP support ceased in 2015 (and what *is* present is unusable).
