@@ -130,12 +130,12 @@ Known Issues
 1. The level-meters for audio cues do not work within ``LiSP``. In addition, once an audio cue come to an end, ``LiSP`` remains oblivious. These are both caused by the same issue: ``GStreamer`` uses something called ``GLib`` to pass messages along "message bus"es. On \*nix systems, ``QT5`` supports this and starts a "``GLib`` Mainloop" to facilitate this. On Windows systems, ``QT5`` disables its own ``GLib`` support. Thus the "``GLib`` mainloop" isn't running, thus ``GStreamer`` messages aren't passed, thus ``LiSP`` doesn't get them, thus it has no idea if an audio file is still playing.
 
 2. If you're getting an error about ``MSVCR120.dll`` missing when running on the ``mingw64`` environment, this seems to be a bug with MSys2's ``python``/``pip`` build where it (or, I suspect, the bundled ``distutils`` module inside ``pip``'s dependency ``setuptools``) mistakenly thinks that you're using MSVC2013 to build. Haven't a clue why.
-
-There are three solutions here:
-
-    a. Use ``ucrt64`` instead (requires Windows 10 or above);
-    b. Use ``mingw32`` instead;
-    b. Run LiSP directly from ~/lisp (``<Path to msys2_shell.cmd> -mingw64 -c ~/lisp/linux-show-player`` to create a Windows shortcut) - you'll still need to run ``pip install ~/lisp`` to make sure you have all the dependencies;
+   
+   There are three solutions here:
+   
+   a. Use ``ucrt64`` instead (requires Windows 10 or above);
+   b. Use ``mingw32`` instead;
+   c. Run LiSP directly from ~/lisp (``<Path to msys2_shell.cmd> -mingw64 -c ~/lisp/linux-show-player`` to create a Windows shortcut) - you'll still need to run ``pip install ~/lisp`` to make sure you have all the dependencies;
 
 
 
