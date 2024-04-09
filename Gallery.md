@@ -10,3 +10,4 @@ I realise that asking this is probably futile (this is the Internet, after all),
 * [Sleeping Beauty](https://imgur.com/a/C5dj0jp), November 2022
 * [Guys and Dolls](https://imgur.com/a/qohPJBd), January 2023
 * [Once](https://imgur.com/a/VlpYv2X), March 2023
+* [The Addams Family](https://imgur.com/a/GH17rDa), March 2024
