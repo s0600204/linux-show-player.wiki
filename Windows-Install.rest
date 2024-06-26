@@ -69,7 +69,7 @@ Once you have the appropriate terminal window open, run the following commands::
 
 Continuing in the terminal window of your choice::
 
-  git clone https://github.com/s0600204/linux-show-player.git -b show ~/lisp
+  git clone https://github.com/s0600204/linux-show-player.git -b msys2 ~/lisp
   pip install ~/lisp
 
 .. note:: The installation may take a while. Be patient.
