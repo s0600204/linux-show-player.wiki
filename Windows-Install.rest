@@ -120,7 +120,7 @@ to remove old downloads of package archives.
 That's usually it. If there's been an update to ``LiSP``, or its no longer running correctly after the above update, then it will be necessary to update ``LiSP`` on your system. To do this, in the terminal window from above, run::
 
   cd ~/lisp
-  git pull origin show
+  git pull origin msys2
   pip install ~/lisp
 
 
