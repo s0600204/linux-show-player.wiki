@@ -53,17 +53,17 @@ Once you have the appropriate terminal window open, run the following commands::
 
   pacman -S git pactoys-git
   pkgfile --update
-  pacboy -S cairo:p gcc:p gobject-introspection:p gstreamer:p gst-plugins-good:p liblo:p pkgconf:p python-gobject:p python-numpy:p python-pip:p python-pyqt5:p qt5-svg:p rtmidi:p
+  pacboy -S cairo:p gcc:p gobject-introspection:p gstreamer:p gst-plugins-good:p liblo:p pkgconf:p python-gobject:p python-pip:p python-pyqt5:p qt5-svg:p rtmidi:p
 
 .. note:: The installation may take a while. Be patient.
 
 .. note:: Neither ``python-gobject`` nor ``sip`` (a dependency of ``python-pyqt5``) install correctly via ``pip`` when running in an ``msys2`` environment. Thus we're using the packages available from the ``msys2`` repositories instead.
 
-.. note:: ``python-numpy`` refused to install from ``pip`` when I tried it (and I haven't had the inclination to debug *why*). Thus, we're using the version from the ``msys2`` repos instead.
-
 .. tip:: If you wish to use waveform seek-bars in List Layout, then you will also need ``gst-plugins-bad:x``. If not, you will need to disable these on your first run of LiSP to prevent warnings when playing Media Cues.
 
 .. tip:: I recommend *not* installing ``gst-libav:p``, as this causes a stutter in mp3 decoding.
+
+.. note:: A future upcoming version will require ``numpy``. This refused to install from ``pip`` when I last tried it (and I haven't found the time/inclination to debug *why*), so future versions of this guide will most likely be using the version from the ``msys2`` repos instead (``python-numpy:p``, incidentally.) For now, however, it's not needed.
 
 
 4: Checkout and install LiSP
