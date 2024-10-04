@@ -19,8 +19,9 @@ Module       Licence       Latest Release        Last Known  Transport     SLiP 
 pyliblo_     LGPL 2.1      0.10.0       2015-04  2016-06     Yes  with PR  with PR
 pyliblo3_    LGPL 2.1      0.13.0       2022-02  2022-05     Yes  One-way  No
 aiolo_       BSD 3-Clause  4.1.1        2020-07  2020-07     Yes  Maybe    Single-ENDed
-python-osc_  Unlicenced    1.8.3        2023-08  2023-08     Yes  Ticket   No
+python-osc_  Unlicenced    1.9.0        2024-08  2024-08     Yes  Yes      Yes
 pyOSC_       LGPL 2.1      0.3.5b-5294  2008-08  2011-06     Yes  Yes      No
+oscpy_       MIT           0.6.0        2023-06  2024-08     Yes  No       No
 osc4py3_     CeCILL 2.1    1.0.8        2018-08  2021-12     Yes  WIP      Single/Double
 ===========  ============  ===========  =======  ==========  ===  =======  =============
 
@@ -33,6 +34,7 @@ Links:
 * http://das.nasophon.de/pyliblo/ (project website)
 * https://github.com/dsacre/pyliblo (source)
 * http://dsacre.github.io/pyliblo/doc/ (documentation)
+* https://repology.org/project/pyliblo and https://repology.org/project/python:pyliblo
 
 Good:
 
@@ -50,6 +52,7 @@ Links:
 
 * https://pypi.org/project/pyliblo3/
 * https://github.com/gesellkammer/pyliblo3 (source)
+* https://repology.org/project/python:pyliblo3
 
 Good:
 
@@ -94,20 +97,12 @@ Links:
 * https://pypi.org/project/python-osc/
 * https://github.com/attwad/python-osc (source)
 * https://python-osc.readthedocs.io/ (documentation)
+* https://repology.org/project/python:python-osc
 
 Good:
 
 * At first glance, this appears to have a fairly clean API.
 * Project seems to be actually active.
-
-Limiting:
-
-* Limits itself to the OSC v1.0 feature set.
-
-Bad:
-
-* A years-old issue exists concerning TCP support; this has a link to an (out-of-date) fork with WIP code.
-* Author seems to be not hugely responsive to issues raised on GitHub.
 
 
 ``pyOSC``
@@ -131,6 +126,16 @@ Ugly:
 * Primary source was on Gitorious, which is now defunct.
 * No response to issues or PRs (on GitHub) from project creators.
 * No fewer than two PRs (on GitHub) claiming to make it compatible with some version of ``python 3``
+
+``oscpy``
+"""""""""
+
+Links:
+
+* https://pypi.org/project/oscpy/
+* https://github.com/kivy/oscpy (source)
+* https://repology.org/project/oscpy
+
 
 
 ``osc4py3``
