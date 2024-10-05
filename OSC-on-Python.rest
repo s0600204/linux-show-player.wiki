@@ -17,11 +17,11 @@ Module       Licence       Latest Release        Last Known  Transport     SLiP 
 .                          Version      Date                 UDP  TCP
 ===========  ============  ===========  =======  ==========  ===  =======  =============
 pyliblo_     LGPL 2.1      0.10.0       2015-04  2016-06     Yes  with PR  with PR
-pyliblo3_    LGPL 2.1      0.13.0       2022-02  2022-05     Yes  One-way  No
+pyliblo3_    LGPL 2.1      0.16.2       2024-07  2024-07     Yes  One-way  No
 aiolo_       BSD 3-Clause  4.1.1        2020-07  2020-07     Yes  Maybe    Single-ENDed
 python-osc_  Unlicenced    1.9.0        2024-08  2024-08     Yes  Yes      Yes
 pyOSC_       LGPL 2.1      0.3.5b-5294  2008-08  2011-06     Yes  Yes      No
-oscpy_       MIT           0.6.0        2023-06  2024-08     Yes  No       No
+oscpy_       MIT           0.6.0        2023-06  2023-12     Yes  No       No
 osc4py3_     CeCILL 2.1    1.0.8        2018-08  2021-12     Yes  WIP      Single/Double
 ===========  ============  ===========  =======  ==========  ===  =======  =============
 
@@ -61,7 +61,7 @@ Good:
 Ugly:
 
 * Forked from ``pyliblo`` (first commit of repository is version 0.9.1, the next commit jumps to 0.10.0), but the change-history of its origin was not retained, nor does it attribute any of the original author(s) (in the commit metadata or in commit messages).
-* Most recent release (``0.13.0``) is not tagged in the source.
+* Most releases are not tagged in the source.
 
 
 ``aiolo``
@@ -102,7 +102,10 @@ Links:
 Good:
 
 * At first glance, this appears to have a fairly clean API.
-* Project seems to be actually active.
+
+Fair:
+
+* Project is maintained, but not actively developed (admitted in https://github.com/attwad/python-osc/issues/128#issuecomment-753635939).
 
 
 ``pyOSC``
