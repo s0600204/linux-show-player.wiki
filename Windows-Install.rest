@@ -53,13 +53,13 @@ Once you have the appropriate terminal window open, run the following commands::
 
   pacman -S git pactoys-git
   pkgfile --update
-  pacboy -S cairo:p gcc:p gobject-introspection:p gstreamer:p gst-plugins-good:p liblo:p pkgconf:p python-gobject:p python-pip:p python-pyqt5:p qt5-svg:p rtmidi:p
+  pacboy -S cairo:p gcc:p gobject-introspection:p gstreamer:p gst-plugins-good:p liblo:p pkgconf:p python-gobject:p python-pip:p python-pyqt5:p qt5-svg:p rtmidi:p python-cffi:p
 
 .. note:: The installation may take a while. Be patient.
 
 .. note:: Neither ``python-gobject`` nor ``sip`` (a dependency of ``python-pyqt5``) install correctly via ``pip`` when running in an ``msys2`` environment. Thus we're using the packages available from the ``msys2`` repositories instead.
 
-.. note:: ``python-cffi`` doesn't currently install correctly via ``pip`` when running on python 3.12 on ``msys2``. Why is still to be investigated. For now, use the version from ``msys2`` repos: ``pacboy -S python-cffi:p``
+.. note:: ``python-cffi`` doesn't currently install correctly via ``pip`` when running on ``python >= 3.11.9`` on ``msys2``. There is a fix merged into master in the ``cffi`` project (https://github.com/python-cffi/cffi/pull/91), but a release with this has yet to be made.
 
 .. tip:: If you wish to use waveform seek-bars in List Layout, then you will also need ``gst-plugins-bad:x``. If not, you will need to disable these on your first run of LiSP to prevent warnings when playing Media Cues.
 
@@ -141,6 +141,11 @@ Known Issues
    b. Use ``mingw32`` instead;
    c. Run LiSP directly from ~/lisp (``<Path to msys2_shell.cmd> -mingw64 -c ~/lisp/linux-show-player`` to create a Windows shortcut) - you'll still need to run ``pip install ~/lisp`` to make sure you have all the dependencies;
 
+
+Changes to this guide
+---------------------
+
+* 2025-02: ``cffi`` is currently not installable via ``pip``/``pypi``. Use the version from MSys2 repos until the fix makes it into a release.
 
 
 .. _MSys2: https://www.msys2.org
